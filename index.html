@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QueryCraft AI · Analytics workspace</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body>
+<aside><div class="brand"><i>◈</i> QueryCraft <b>AI</b></div>
+<small>WORKSPACE</small>
+<nav><button class="on">⌘　 QueryCraft</button><button>▥　 DataCraft</button><button>◷　 Query history</button></nav>
+<small>DATA SOURCE</small><select id="source" aria-label="Dataset"></select>
+<button id="add">＋　Import data</button>
+<small>TABLES</small><div id="tables"></div>
+<div class="bottom"><button id="settings">⚙　Model setup</button><p>● &nbsp; Local workspace</p></div></aside>
+<main><header><span>Workspace &nbsp; / &nbsp; <strong id="crumb">QueryCraft</strong></span><select id="provider" aria-label="Model"><option>Local rules</option><option>Ollama</option><option>Gemini</option></select></header>
+<div class="wrap"><div class="row"><div><h1 id="title">Ask your data</h1><p id="subtitle">Explore your database with questions or SQL.</p></div><button id="print">↗ &nbsp; Print / PDF</button></div>
+<div role="status" id="status"></div>
+<section>
+<div class="prompt"><textarea id="q" aria-label="Question" placeholder="Ask a question about this dataset…"></textarea><div class="row"><span id="hint">Local rules · Presets only · Check SQL for ignored filters</span><button id="ask" class="primary">✦ &nbsp; Run question</button></div></div>
+<div id="chips"></div>
+<details id="editor"><summary>SQL editor</summary><textarea id="sql" spellcheck="false" aria-label="SQL query"></textarea><button class="primary" id="run">▷ Run SQL</button> <button id="explain">Explain with AI</button> <button id="save">☆ Save query</button><p id="explanation"></p></details>
+</section>
+<section hidden><div id="overview"></div>
+<div class="card"><div class="row"><h2>Visual analysis</h2><select id="table" aria-label="Profile table"></select></div>
+<div class="filters"><label>Group by<select id="group"></select></label><label>Measure<select id="measure"></select></label><label>Calculation<select id="agg"><option>SUM</option><option>AVG</option><option>COUNT</option><option>MIN</option><option>MAX</option></select></label><button class="primary" id="plot">Analyze</button></div>
+<div class="filters"><select id="filter" aria-label="Filter column"></select><input id="value" placeholder="Contains… (optional)"><button id="openSQL">Open in SQL editor</button></div></div></section>
+<section hidden><div id="history"></div></section>
+<div id="results"><div class="card"><div class="row"><div><h2 id="heading"></h2><p id="meta"></p></div><div><button id="chartBtn" class="selected">Chart</button> <button id="tableBtn">Table</button> <button id="csv">↓ CSV</button></div></div>
+<div id="graph"><div class="filters"><select id="x" aria-label="X axis"></select><select id="y" aria-label="Y axis"></select><select id="style" aria-label="Chart type"><option>Bar</option><option>Line</option><option>Donut</option><option>Scatter</option></select></div><div id="chart"></div></div><div id="grid" hidden></div>
+<div class="insight"><div class="row"><strong>✦ &nbsp; Data highlights</strong><button id="insights">Analyze with AI</button></div><p id="summary"></p><div id="answer"></div></div></div></div>
+<div id="profile"></div>
+</div></main>
+<dialog><button id="close">Close</button><div id="importer"><h2>Import data</h2><p>Choose a UTF-8 CSV or a SQLite database. A local copy stays in the data folder.</p><input type="file" id="file" accept=".csv,.db,.sqlite,.sqlite3"><button class="primary" id="upload">Import file</button>
+<details><summary>MySQL · local table snapshot</summary><p>127.0.0.1 · 3306 · Use a read-only account.</p><input id="db" placeholder="Database"><input id="name" placeholder="Table"><input id="user" placeholder="Username"><input id="password" type="password" placeholder="Password"><button id="mysql">Import up to 10,000 rows</button></details></div>
+<div id="setup"><h2>Model setup</h2><p><b>Local rules</b> works offline for suggested questions, direct SQL and data profiling. Review the generated SQL for any unsupported filters.</p><p><b>Ollama</b> uses a local language model. Install Ollama and run <code>ollama pull qwen2.5-coder:7b</code>. Start Ollama and choose it in the header.</p><p><b>Gemini</b> uses Google’s API. Copy .env.example to .env and add a valid key and model ID. Questions send schema and recent query context. AI analysis sends up to 30 result rows. Use only approved data.</p></div></dialog>
+<script src="charts.js"></script><script src="app.js"></script></body></html>
